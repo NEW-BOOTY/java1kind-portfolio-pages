@@ -1,0 +1,31 @@
+name: refresh-repos
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-repos
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate repository snapshot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh repo list --limit 300 --json name,isPrivate,description,updatedAt > assets/repos.json
+      - name: Commit if changed
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No repository changes."
+          else
+            git add assets/repos.json
+            git commit -m "chore: refresh repository directory snapshot"
+            git push
+          fi
