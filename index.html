@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAVA1KIND™ — Engineering Portfolio of Devin B. Royal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">JAVA1KIND™ Enterprise Tech Solutions</p>
+    <h1>Engineering Portfolio &amp; Platform Directory</h1>
+    <p class="sub">Devin B. Royal — systems, platforms, security architectures, and productized IP.
+      Every project below is a live GitHub repository under this account.</p>
+    <nav class="cta">
+      <a class="btn" href="#platforms">Explore platforms</a>
+      <a class="btn ghost" href="blog/index.html">Read the blog</a>
+      <a class="btn ghost" href="#directory">Full repository directory</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="platforms">
+  <h2>Platform pillars</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>API platform lineage</h3>
+      <p>From API-mini through the frozen MINIAPI v3–v4 release train to API-FACTORY:
+        a versioned, release-managed API platform family with enterprise automation fills
+        and qualification gates.</p>
+      <p class="links"><a href="https://github.com/NEW-BOOTY/API-mini">API-mini</a>
+        <a href="https://github.com/NEW-BOOTY/API-FACTORY">API-FACTORY</a>
+        <a href="https://github.com/NEW-BOOTY/api-mini-enterprise-automation">enterprise-automation</a>
+        <a href="https://github.com/NEW-BOOTY/mini-api-src">mini-api-src</a></p>
+    </article>
+    <article class="card">
+      <h3>JAVA1KIND™ core systems</h3>
+      <p>Protect, agent, aegis, bridge, SEOP, helm, commercial release, and the AI skill pack —
+        the branded product surface of the IP volume, each preserved as its own repository.</p>
+      <p class="links"><a href="https://github.com/NEW-BOOTY/java1kind-protect">protect</a>
+        <a href="https://github.com/NEW-BOOTY/java1kind-agent-computer">agent-computer</a>
+        <a href="https://github.com/NEW-BOOTY/java1kind-aegis">aegis</a>
+        <a href="https://github.com/NEW-BOOTY/java1kind-ai-bridge">ai-bridge</a>
+        <a href="https://github.com/NEW-BOOTY/java1kind-seop">seop</a></p>
+    </article>
+    <article class="card">
+      <h3>Trust &amp; sovereignty</h3>
+      <p>AURICORE trust phases, formal verification evidence, sovereign PKI, root authority
+        archives, and the trusted-root collections that anchor the estate.</p>
+      <p class="links"><a href="https://github.com/NEW-BOOTY/AURICORE-v1.0.0">AURICORE</a>
+        <a href="https://github.com/NEW-BOOTY/formal-verification">formal-verification</a>
+        <a href="https://github.com/NEW-BOOTY/sovereign-pki">sovereign-pki</a>
+        <a href="https://github.com/NEW-BOOTY/royal-root-authority">royal-root-authority</a></p>
+    </article>
+    <article class="card">
+      <h3>Desktop &amp; OS engineering</h3>
+      <p>ROYAL-Q/JKES cross-platform desktop, the royal OS and cognitive OS trees,
+        and the delivery system that packages them.</p>
+      <p class="links"><a href="https://github.com/NEW-BOOTY/royal-q-jkes">royal-q-jkes</a>
+        <a href="https://github.com/NEW-BOOTY/royal-cognitive-os">royal-cognitive-os</a>
+        <a href="https://github.com/NEW-BOOTY/delivery-system">delivery-system</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="directory">
+  <h2>Repository directory</h2>
+  <p class="note">Rendered live from the GitHub API snapshot. Private badges mark internal IP;
+    public entries are browsable by anyone.</p>
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="Filter repositories…" aria-label="Filter repositories">
+    <label class="sort"><select id="sort">
+      <option value="updated">Sort: recently updated</option>
+      <option value="name">Sort: name</option>
+    </select></label>
+  </div>
+  <ul id="repo-grid" class="repo-grid" aria-live="polite"></ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© Devin B. Royal. All rights reserved. Site generated from the INTELLECTUAL-PROPERTY
+      repository estate and served by GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+const ACCOUNT = 'NEW-BOOTY';
+const SELF = 'java1kind-portfolio-pages';
+const grid = document.getElementById('repo-grid');
+const filter = document.getElementById('filter');
+const sortSel = document.getElementById('sort');
+let repos = [];
+
+function render() {
+  const q = filter.value.trim().toLowerCase();
+  const mode = sortSel.value;
+  let list = repos.filter(r => r.name !== SELF);
+  if (q) list = list.filter(r => r.name.toLowerCase().includes(q));
+  list.sort((a,b) => mode === 'name'
+    ? a.name.localeCompare(b.name)
+    : (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  grid.innerHTML = '';
+  for (const r of list) {
+    const li = document.createElement('li');
+    li.className = 'repo';
+    const a = document.createElement('a');
+    a.href = 'https://github.com/' + ACCOUNT + '/' + encodeURIComponent(r.name);
+    a.textContent = r.name;
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (r.isPrivate ? 'private' : 'public');
+    badge.textContent = r.isPrivate ? 'private' : 'public';
+    li.appendChild(a);
+    li.appendChild(badge);
+    if (r.description) {
+      const d = document.createElement('p');
+      d.className = 'desc';
+      d.textContent = r.description;
+      li.appendChild(d);
+    }
+    grid.appendChild(li);
+  }
+  if (!list.length) {
+    const li = document.createElement('li');
+    li.textContent = 'No repositories match that filter.';
+    grid.appendChild(li);
+  }
+}
+
+fetch('assets/repos.json')
+  .then(r => r.ok ? r.json() : [])
+  .then(data => { repos = data; render(); })
+  .catch(() => { repos = []; render(); });
+filter.addEventListener('input', render);
+sortSel.addEventListener('change', render);
+</script>
+</body>
+</html>

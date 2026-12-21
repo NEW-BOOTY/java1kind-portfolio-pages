@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the estate is organized as repositories, not folders</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+<article class="post">
+  <a class="backlink" href="../index.html">← All posts</a>
+  <h1>Why the estate is organized as repositories, not folders</h1>
+  <p class="meta">December 21, 2026 · platform engineering</p>
+  <p>The source material for this portfolio was a single external volume holding roughly
+  278 GB of work — production trees, frozen archives, old workspace copies, and release
+  zips layered on top of each other. Several projects existed twice: once as the live
+  directory and once inside a duplicated legacy workspace with a corrupted name.</p>
+  <p>The reorganization applied one rule: <strong>a project is a repository.</strong>
+  Anything with real git history kept that history and pushed with every branch and tag.
+  Anything without history became a clean snapshot repository with explicit exclusions for
+  dependency caches, vendored system trees, and artifacts over the git-friendly size.</p>
+  <p>Three practical outcomes followed:</p>
+  <ul>
+    <li>Deduplication — one canonical remote per project, with legacy copies dropped
+        instead of double-pushed.</li>
+    <li>Provenance — commit history, tags such as the MINIAPI frozen trains, and
+        governance branches survive intact in repos like
+        <a href="https://github.com/NEW-BOOTY/M3HL-N1">M3HL-N1</a>.</li>
+    <li>Size discipline — multi-gigabyte images moved out of git entirely, reserved for
+        release assets and LFS.</li>
+  </ul>
+  <p>The directory page on this site renders straight from the resulting repository set,
+  so it stays honest: if a card links to a repo, that repo exists and received the
+  project's content.</p>
+</article>
+</main>
+<footer><div class="wrap"><p>© Devin B. Royal. All rights reserved.</p></div></footer>
+</body>
+</html>

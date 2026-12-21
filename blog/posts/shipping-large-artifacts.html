@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping multi-gigabyte artifacts alongside git</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+<article class="post">
+  <a class="backlink" href="../index.html">← All posts</a>
+  <h1>Shipping multi-gigabyte artifacts alongside git</h1>
+  <p class="meta">December 21, 2026 · infrastructure</p>
+  <p>The estate contains artifacts git was never meant to carry: operating-system images
+  measured in gigabytes, sparse disk images, provider binaries, and whole vendored
+  package trees. Pushing them as git blobs fails at GitHub's 100 MB per-file limit and
+  degrades every clone afterwards.</p>
+  <p>The shipping policy applied here:</p>
+  <ul>
+    <li><strong>Git carries source, configuration, and documents.</strong> Dependency
+        caches (<code>node_modules</code>, <code>.cargo</code>, vendored
+        <code>dist-packages</code>) are excluded, not committed.</li>
+    <li><strong>Release assets carry binaries.</strong> The desktop and OS trees —
+        see <a href="https://github.com/NEW-BOOTY/royal-q-jkes">royal-q-jkes</a>,
+        <a href="https://github.com/NEW-BOOTY/royal-cognitive-os">royal-cognitive-os</a>,
+        and <a href="https://github.com/NEW-BOOTY/delivery-system">delivery-system</a> —
+        keep their buildable source in git while images attach to releases with
+        checksums.</li>
+    <li><strong>LFS stays the exception.</strong> Free quota is a single gigabyte of
+        storage and bandwidth per month, so pointer files are reserved for assets that
+        genuinely must version inside a repository.</li>
+  </ul>
+  <p>Net effect: every repository clones fast, while the heavy payloads live where
+  downloads, checksums, and retention policies already work.</p>
+</article>
+</main>
+<footer><div class="wrap"><p>© Devin B. Royal. All rights reserved.</p></div></footer>
+</body>
+</html>

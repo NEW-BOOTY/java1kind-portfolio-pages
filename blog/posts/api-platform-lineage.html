@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The API platform lineage: API-mini to MINIAPI v4</title>
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+<article class="post">
+  <a class="backlink" href="../index.html">← All posts</a>
+  <h1>The API platform lineage: API-mini to MINIAPI v4</h1>
+  <p class="meta">December 21, 2026 · release engineering</p>
+  <p>The API family is the clearest example of release discipline in the estate. The line
+  runs from <a href="https://github.com/NEW-BOOTY/API-mini">API-mini</a> — the working
+  repository with its remediation branch — through a series of frozen release trains
+  (MINIAPI v3.1.0, v3.2.0-rc1, v3.3.0-rc1, v4.0.0) captured as tamper-evident
+  artifacts, into
+  <a href="https://github.com/NEW-BOOTY/API-FACTORY">API-FACTORY</a>, the platformized
+  successor.</p>
+  <p>Two supporting repositories complete the picture:
+  <a href="https://github.com/NEW-BOOTY/api-mini-enterprise-automation">api-mini-enterprise-automation</a>
+  carries the filled enterprise automation bundle, and
+  <a href="https://github.com/NEW-BOOTY/mini-api-src">mini-api-src</a> keeps the
+  source-side snapshot beside the frozen trains.</p>
+  <p>The pattern worth copying elsewhere: freeze a release as an immutable artifact,
+  record its checksum, then let git history carry the narrative between freezes. The
+  frozen trains double as both rollback points and evidence of when each capability
+  landed.</p>
+</article>
+</main>
+<footer><div class="wrap"><p>© Devin B. Royal. All rights reserved.</p></div></footer>
+</body>
+</html>
